@@ -6,9 +6,16 @@ document.querySelectorAll('.citation-body').forEach(panel => {
   button.hidden = false;
   button.addEventListener('click', async () => {
     clearTimeout(timer);
+    button.classList.remove('copied');
+    status.textContent = '';
     try {
       await navigator.clipboard.writeText(code.textContent);
-      status.textContent = 'Copied';
+      button.classList.add('copied');
+      status.textContent = 'BibTeX copied';
+      timer = setTimeout(() => {
+        status.textContent = '';
+        button.classList.remove('copied');
+      }, 2000);
     } catch {
       const range = document.createRange();
       range.selectNodeContents(code);
@@ -16,7 +23,7 @@ document.querySelectorAll('.citation-body').forEach(panel => {
       selection.removeAllRanges();
       selection.addRange(range);
       status.textContent = 'Selected. Use Ctrl+C or ⌘C to copy.';
+      timer = setTimeout(() => { status.textContent = ''; }, 3500);
     }
-    timer = setTimeout(() => { status.textContent = ''; }, 3500);
   });
 });
