@@ -44,6 +44,8 @@ main {overflow-wrap:anywhere}
   color:inherit; font:inherit; text-align:inherit; text-wrap:balance;
 }
 .email button:enabled {cursor:copy}
+.copy-icon {margin-left:6px; vertical-align:-3px; color:var(--blue)}
+.email button:disabled .copy-icon {display:none}
 .email button:enabled:hover, .email button:focus-visible {color:var(--blue)}
 .email button:focus-visible {outline:2px solid var(--focus); outline-offset:2px}
 .email [role="status"]:not(:empty) {
