@@ -27,7 +27,6 @@ header {padding:24px 0 20px; border-bottom:1px solid var(--line); gap:1rem}
 .mark svg {
   position:absolute; left:0; top:50%; transform:translateY(-50%);
   width:var(--logo-size); height:var(--logo-size); pointer-events:none;
-  background:#f7f7ff; border-radius:19%;
   fill:none; stroke:var(--accent); stroke-width:2.2;
   stroke-linecap:round; stroke-linejoin:round;
 }
@@ -48,10 +47,11 @@ main {overflow-wrap:anywhere}
 .email button:disabled .copy-icon {display:none}
 .email button:enabled:hover, .email button:focus-visible {color:var(--blue)}
 .email button:focus-visible {outline:2px solid var(--focus); outline-offset:2px}
-.email [role="status"]:not(:empty) {
-  position:absolute; bottom:calc(100% + 4px); left:50%; transform:translateX(-50%);
-  background:var(--accent); color:white; padding:3px 9px; border-radius:5px;
-  font:13px/1.4 system-ui,sans-serif; white-space:nowrap; pointer-events:none;
+.copy-icon .check, .copied .copy-icon > :not(.check) {display:none}
+.copied .copy-icon .check {display:inline}
+.email [role="status"] {
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  clip-path:inset(50%); white-space:nowrap;
 }
 .language-note {margin:7px 0 0}
 .contact-details {margin-top:16px; font-size:13px; color:var(--muted); line-height:1.45; text-wrap:balance}

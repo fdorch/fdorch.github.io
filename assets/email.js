@@ -10,12 +10,16 @@
   let timer;
 
   button.addEventListener('click', async () => {
-    clearTimeout(timer);
     status.textContent = '';
     try {
       await navigator.clipboard.writeText(address);
+      clearTimeout(timer);
+      button.classList.add('copied');
       status.textContent = 'Email copied';
-      timer = setTimeout(() => { status.textContent = ''; }, 1800);
+      timer = setTimeout(() => {
+        button.classList.remove('copied');
+        status.textContent = '';
+      }, 2000);
     } catch {
       window.prompt('Copy this email address', address);
     }
