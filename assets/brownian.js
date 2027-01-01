@@ -24,21 +24,65 @@
     ).join(' ');
   }
 
-  function draw() {
-    line.setAttribute('points', samplePath());
-    home.append(svg);
-    if (!reduced.matches) {
-      // Reveal in time order, independent of each segment's vertical distance.
-      svg.animate([{clipPath:'inset(0 100% 0 0)'}, {clipPath:'inset(0)'}], 650);
+  // Wipe each new path over the previous one so the logo never flashes blank.
+  const previous = line.cloneNode();
+  svg.prepend(previous);
+  let reveal, erase;
+  let hovering = false;
+
+  function stop() {
+    if (reveal) {
+      reveal.onfinish = null;
+      reveal.cancel();
+      erase.cancel();
+      reveal = erase = null;
     }
+    previous.removeAttribute('points');
+    line.removeAttribute('points');
+    svg.remove();
+  }
+
+  function draw() {
+    previous.setAttribute('points', line.getAttribute('points') || '');
+    line.setAttribute('points', samplePath());
+    if (!svg.isConnected) home.append(svg);
+    if (reduced.matches) return;
+
+    const timing = {duration: 900, easing: 'linear'};
+    erase = previous.animate([
+      {clipPath: 'inset(0)'}, {clipPath: 'inset(0 0 0 100%)', offset: 0.8},
+      {clipPath: 'inset(0 0 0 100%)'}
+    ], timing);
+    reveal = line.animate([
+      {clipPath: 'inset(0 100% 0 0)'}, {clipPath: 'inset(0)', offset: 0.8},
+      {clipPath: 'inset(0)'}
+    ], timing);
+    reveal.onfinish = () => {
+      previous.removeAttribute('points');
+      if (hovering && !reduced.matches) draw();
+    };
   }
 
   home.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'touch') draw();
+    if (event.pointerType === 'touch') return;
+    hovering = true;
+    stop();
+    draw();
   });
-  home.addEventListener('pointerleave', () => svg.remove());
+  function leave() {
+    hovering = false;
+    stop();
+  }
+  home.addEventListener('pointerleave', leave);
+  home.addEventListener('pointercancel', leave);
   home.addEventListener('focus', () => {
-    if (home.matches(':focus-visible') && !svg.isConnected) draw();
+    if (!hovering && home.matches(':focus-visible')) draw();
   });
-  home.addEventListener('blur', () => svg.remove());
+  home.addEventListener('blur', () => {
+    if (!hovering) stop();
+  });
+  reduced.addEventListener('change', () => {
+    stop();
+    if (hovering) draw();
+  });
 })();
