@@ -38,7 +38,19 @@ nav [aria-current],nav a:hover {color:var(--blue)}
 main {overflow-wrap:anywhere}
 .intro {display:grid; grid-template-columns:1fr auto; column-gap:6%; align-items:center; margin:55px 0 50px}
 .contact {grid-area:1/2/3/3; text-align:center; width:clamp(210px,26vw,270px)}
-.email {font-family:"Andale Mono", Menlo, monospace}
+.email {position:relative; font-family:"Andale Mono", Menlo, monospace}
+.email button {
+  display:block; width:100%; padding:0; border:0; background:none;
+  color:inherit; font:inherit; text-align:inherit; text-wrap:balance;
+}
+.email button:enabled {cursor:copy}
+.email button:enabled:hover, .email button:focus-visible {color:var(--blue)}
+.email button:focus-visible {outline:2px solid var(--focus); outline-offset:2px}
+.email [role="status"]:not(:empty) {
+  position:absolute; bottom:calc(100% + 4px); left:50%; transform:translateX(-50%);
+  background:var(--accent); color:white; padding:3px 9px; border-radius:5px;
+  font:13px/1.4 system-ui,sans-serif; white-space:nowrap; pointer-events:none;
+}
 .language-note {margin:7px 0 0}
 .contact-details {margin-top:16px; font-size:13px; color:var(--muted); line-height:1.45; text-wrap:balance}
 .portrait {display:block; margin:auto; width:clamp(175px,23vw,226px); aspect-ratio:3 / 4; height:auto; border-radius:0}

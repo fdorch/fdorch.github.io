@@ -9,7 +9,11 @@ layout: default
     {% if site.photo %}<img class="portrait" src="{{ site.photo | relative_url }}" alt="My photo" width="960" height="1280">{% endif %}
     {% if site.data.contact.email %}
       <div class="contact-details">
-        <div class="email">{{ site.data.contact.email | escape }}</div>
+        <div class="email">
+          <button type="button" disabled>{{ site.data.contact.email | escape }}</button>
+          <span role="status"></span>
+        </div>
+        <script defer src="{{ '/assets/email.js' | relative_url }}"></script>
         {% if site.data.contact.language_note %}
           <p class="language-note">{{ site.data.contact.language_note | escape }}</p>
         {% endif %}
