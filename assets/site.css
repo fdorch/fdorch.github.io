@@ -49,7 +49,6 @@ main {overflow-wrap:anywhere}
 .email button:focus-visible {outline:2px solid var(--focus); outline-offset:2px}
 .copy-icon .check, .copied .copy-icon > :not(.check) {display:none}
 .copied .copy-icon .check {display:inline}
-.citation .copy-icon {color:currentColor}
 .email [role="status"], .citation .copied + [role="status"] {
   position:absolute; width:1px; height:1px; overflow:hidden;
   clip-path:inset(50%); white-space:nowrap;
@@ -170,7 +169,12 @@ footer {margin-top:50px; border-top:1px solid var(--line); padding-top:16px}
 .citation summary {color:var(--blue); cursor:pointer; list-style:none}
 .citation summary::-webkit-details-marker {display:none}
 .citation summary:focus-visible, .citation button:focus-visible {outline:3px solid var(--focus); outline-offset:3px}
-.citation-body {margin-top:12px; padding:14px; border:1px solid var(--line); border-radius:6px; background:white}
-.citation button {font:inherit; cursor:pointer; color:white; background:var(--accent); border:0; border-radius:4px; padding:5px 11px; margin-right:6px}
-.citation pre {white-space:pre-wrap; overflow-wrap:anywhere; margin:12px 0 0; font:13px/1.5 Menlo,monospace; color:var(--ink)}
+.citation-body {position:relative; margin-top:12px; padding:14px 44px 14px 14px; border:1px solid var(--line); border-radius:6px; background:white}
+.citation button {
+  position:absolute; top:6px; right:6px; width:36px; height:36px;
+  cursor:pointer; color:var(--blue); background:transparent; border:0; border-radius:4px; padding:0;
+}
+.citation button:hover {background:rgb(0 0 255 / 5%)}
+.citation .copy-icon {margin:0; vertical-align:middle}
+.citation pre {white-space:pre-wrap; overflow-wrap:anywhere; margin:0; font:13px/1.5 Menlo,monospace; color:var(--ink)}
 .paper:has(.citation[open]) {align-items:flex-start}
