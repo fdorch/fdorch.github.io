@@ -7,7 +7,14 @@ layout: default
   {% if site.photo or site.data.contact.email %}
   <div class="contact">
     {% if site.photo %}<img class="portrait" src="{{ site.photo | relative_url }}" alt="My photo" width="960" height="1280">{% endif %}
-    {% if site.data.contact.email %}<div class="email">{{ site.data.contact.email | escape }}</div>{% endif %}
+    {% if site.data.contact.email %}
+      <div class="contact-details">
+        <div class="email">{{ site.data.contact.email | escape }}</div>
+        {% if site.data.contact.language_note %}
+          <p class="language-note">{{ site.data.contact.language_note | escape }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
   </div>
   {% endif %}
   <div class="bio">

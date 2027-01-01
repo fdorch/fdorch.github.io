@@ -38,7 +38,9 @@ nav [aria-current],nav a:hover {color:var(--blue)}
 main {overflow-wrap:anywhere}
 .intro {display:grid; grid-template-columns:1fr auto; column-gap:6%; align-items:center; margin:55px 0 50px}
 .contact {grid-area:1/2/3/3; text-align:center; width:clamp(210px,26vw,270px)}
-.email {margin-top:16px; font-family:"Andale Mono", Menlo, monospace; font-size:13px; color:var(--muted); line-height:1.45; text-wrap:balance}
+.email {font-family:"Andale Mono", Menlo, monospace}
+.language-note {margin:7px 0 0}
+.contact-details {margin-top:16px; font-size:13px; color:var(--muted); line-height:1.45; text-wrap:balance}
 .portrait {display:block; margin:auto; width:clamp(175px,23vw,226px); aspect-ratio:3 / 4; height:auto; border-radius:0}
 h1,h2,h3 {color:var(--ink); margin:0; line-height:1.18}
 h1,h2 {font-family:Georgia,serif; font-weight:normal; letter-spacing:-.03em}
@@ -81,7 +83,7 @@ footer {margin-top:50px; border-top:1px solid var(--line); padding-top:16px}
   nav {width:100%; justify-content:space-between; gap:5px; font-size:clamp(12px,3.55vw,15px); flex-wrap:wrap}
   .intro {margin:32px 0; column-gap:10px}
   .contact {display:contents}
-  .email {grid-row:2; grid-column:1/-1; margin-top:12px; font-size:13px; text-align:left}
+  .contact-details {grid-row:2; grid-column:1/-1; margin-top:12px; font-size:13px; text-align:left}
   .portrait {grid-area:1/2; width:clamp(76px,22vw,115px)}
   .bio {grid-column:1/-1}
   h1,.page h1 {font-size:clamp(29px,7.8vw,38px)}
