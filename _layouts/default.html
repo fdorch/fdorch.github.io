@@ -1,0 +1,62 @@
+{% assign research = site.pages | where: "path", "research.md" | first %}
+{% assign agenda = research.content | strip_html | strip %}
+{% assign hidden = "" %}
+{% if agenda == empty or research == nil %}{% assign hidden = hidden | append: "/research/" %}{% endif %}
+{% if site.projects.size == 0 %}{% assign hidden = hidden | append: "/projects/" %}{% endif %}
+{% if site.posts.size == 0 %}{% assign hidden = hidden | append: "/notes/" %}{% endif %}
+{% if site.publications.size == 0 %}{% assign hidden = hidden | append: "/publications/" %}{% endif %}
+{% if page.url != '/' and hidden contains page.url %}
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url={{ '/' | relative_url }}">
+  <title>{{ site.title | escape }}</title>
+</head><body><a href="{{ '/' | relative_url }}">Home</a></body></html>
+{% else %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  {% if site.publications.size > 0 %}<script defer src="{{ '/assets/figures.js' | relative_url }}"></script>{% endif %}
+  {% if site.publications.size > 0 %}<script defer src="{{ '/assets/citations.js' | relative_url }}"></script>{% endif %}
+</head>
+<body>
+<header>
+  <a class="mark" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} home">
+    <svg viewBox="0 0 64 36" aria-hidden="true" fill="none" stroke-width="3.2" stroke-linecap="round">
+      <path stroke="var(--light)" d="M2 17v2 M7 14v8 M12 10v16 M17 15v6 M42 16v4 M57 14v8 M62 17v2"/>
+      <path stroke="var(--accent)" d="M22 9v18 M27 2v32 M32 6v24 M37 12v12 M47 11v14 M52 7v22"/>
+    </svg>
+    {% unless page.url == '/' %}<span>{{ site.title | escape }}</span>{% endunless %}
+  </a>
+  <nav aria-label="Main">
+    {% assign items = 'About,Research,Publications,Projects,Notes' | split: ',' %}
+    {% for item in items %}
+      {% assign slug = item | downcase %}
+      {% assign path = slug | prepend: '/' | append: '/' %}
+      {% if hidden contains path %}{% continue %}{% endif %}
+      {% if slug == 'about' %}{% assign path = '/' %}{% endif %}
+      <a href="{{ path | relative_url }}"{% if page.url == path %} aria-current="page"{% elsif path != '/' and page.url contains path %} aria-current="location"{% endif %}>{{ item }}</a>
+    {% endfor %}
+  </nav>
+</header>
+<main>
+{% if page.url == '/' %}
+  {{ content }}
+{% else %}
+  <article class="page">
+    {% if page.collection == 'posts' %}<a class="back" href="{{ '/notes/' | relative_url }}">← Notes</a>
+    {% elsif page.collection == 'projects' %}<a class="back" href="{{ '/projects/' | relative_url }}">← Projects</a>{% endif %}
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.collection == 'posts' %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date_to_string }}</time>{% endif %}
+    {{ content }}
+  </article>
+{% endif %}
+</main>
+</body>
+</html>
+{% endif %}

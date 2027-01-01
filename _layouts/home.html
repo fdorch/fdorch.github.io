@@ -1,0 +1,39 @@
+---
+layout: default
+---
+<div class="intro">
+  {% assign first = site.title | split: ' ' | first %}
+  <h1><i>{{ first | escape }}</i>{{ site.title | remove_first: first | escape }}</h1>
+  {% if site.photo or site.data.contact.email %}
+  <div class="contact">
+    {% if site.photo %}<img class="portrait" src="{{ site.photo | relative_url }}" alt="My photo" width="960" height="1280">{% endif %}
+    {% if site.data.contact.email %}<div class="email">{{ site.data.contact.email | escape }}</div>{% endif %}
+  </div>
+  {% endif %}
+  <div class="bio">
+    {{ content }}
+    <div class="links">
+    {% for link in site.data.links %}
+      {% assign icon = link.name | downcase | remove: ' ' %}
+      <a href="{{ link.url | escape }}">
+        {% if icon == 'github' or icon == 'googlescholar' %}
+          <span class="service-icon" aria-hidden="true" style="--icon:url('{{ '/assets/icons/' | append: icon | append: '.svg' | relative_url }}')"></span>
+        {% endif %}
+        {{ link.name | escape }}
+      </a>
+    {% endfor %}
+    </div>
+  </div>
+</div>
+{% if site.publications.size > 0 %}
+<section id="publications">
+  <div class="heading"><h2>Recent publications</h2><a href="{{ '/publications/' | relative_url }}">All publications →</a></div>
+  {% include papers.html count=2 %}
+</section>
+{% endif %}
+{% if site.posts.size > 0 %}
+<section id="notes">
+  <div class="heading"><h2>Latest notes</h2><a href="{{ '/notes/' | relative_url }}">All notes →</a></div>
+  {% include notes.html count=2 %}
+</section>
+{% endif %}

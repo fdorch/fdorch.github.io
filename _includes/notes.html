@@ -1,0 +1,4 @@
+{% assign count = include.count | default: site.posts.size %}
+{% for post in site.posts limit:count %}
+<div class="note"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_string }}</time><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></div>
+{% endfor %}

@@ -1,0 +1,23 @@
+title: Artem Fedorchenko
+url: https://fdorch.github.io
+baseurl: ""
+photo: /assets/images/photo.jpg
+
+collections:
+  publications:
+    output: false
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+permalink: /notes/:year/:month/:day/:title/
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

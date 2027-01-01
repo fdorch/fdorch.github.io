@@ -1,0 +1,152 @@
+* {box-sizing:border-box}
+:root {
+  --accent:#0000FF;
+  --blue:var(--accent);
+  --on-accent:#fff;
+  --ink:#191932;
+  --muted:#585870;
+  --line:#dedeff;
+  --light:#9999ff;
+  --focus:#5555ff;
+}
+@supports (color:color-mix(in srgb, blue, white)) {
+  :root {
+    --line:color-mix(in srgb, var(--accent) 13%, white);
+    --light:color-mix(in srgb, var(--accent) 40%, white);
+    --focus:color-mix(in srgb, var(--accent) 67%, white);
+  }
+}
+body {margin:0 auto 4rem; width:min(900px,90%); font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:#303044; background:#fcfcff}
+a {color:var(--blue); text-decoration:none}
+a:focus-visible {outline:3px solid var(--focus); outline-offset:3px}
+header,nav,.mark,.links,.heading,.paper,.note {display:flex; align-items:center}
+header,.heading {justify-content:space-between}
+header {padding:24px 0 20px; border-bottom:1px solid var(--line); gap:1rem}
+.mark {gap:10px; font:21px Georgia,serif; color:var(--ink)}
+.mark svg {width:58px; display:block}
+nav {gap:clamp(16px,3vw,34px); font-size:15px}
+nav a {color:#404056; padding:4px 0}
+nav [aria-current],nav a:hover {color:var(--blue)}
+main {overflow-wrap:anywhere}
+.intro {display:grid; grid-template-columns:1fr auto; column-gap:6%; align-items:center; margin:55px 0 50px}
+.contact {grid-area:1/2/3/3; text-align:center; width:clamp(210px,26vw,270px)}
+.email {margin-top:16px; font-family:"Andale Mono", Menlo, monospace; font-size:13px; color:var(--muted); line-height:1.45; text-wrap:balance}
+.portrait {display:block; margin:auto; width:clamp(175px,23vw,226px); aspect-ratio:3 / 4; height:auto; border-radius:0}
+h1,h2,h3 {color:var(--ink); margin:0; line-height:1.18}
+h1,h2 {font-family:Georgia,serif; font-weight:normal; letter-spacing:-.03em}
+h1 {font-size:clamp(38px,5vw,52px)}
+.bio {grid-column:1}
+.bio p {margin:14px 0}
+.links {flex-wrap:wrap; gap:5px 22px; margin-top:21px; font-size:15px; font-weight:500}
+.links a {display:inline-flex; align-items:center; gap:7px; min-height:30px}
+.service-icon {
+  width:18px; height:18px; background:currentColor;
+  -webkit-mask:var(--icon) center / contain no-repeat;
+  mask:var(--icon) center / contain no-repeat;
+}
+::selection {background:var(--accent); color:var(--on-accent)}
+section {padding-top:25px; border-top:1px solid var(--line); margin-top:38px}
+h2 {font-size:30px}
+.heading {gap:10px; flex-wrap:wrap; margin-bottom:22px}
+.heading a,.back {font-size:15px}
+.paper {gap:24px; color:var(--muted); font-size:15px; line-height:1.5; margin:22px 0; scroll-margin-top:2rem}
+.paper-figure {display:block; flex:0 0 145px; width:145px}
+.paper-figure img, img.paper-figure {display:block; width:100%; max-height:135px; object-fit:contain; border-radius:4px}
+.paper > div {min-width:0}
+.paper strong {color:var(--ink); font-weight:700}
+h3 {font-size:18px; font-weight:600; line-height:1.35; margin-bottom:5px}
+.note {gap:24px; margin:13px 0}
+time,footer {color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums}
+time {flex:none; min-width:100px}
+.page {margin:50px auto; max-width:740px}
+.page h1 {margin:16px 0 24px; font-size:42px}
+.page h2 {margin-top:34px}
+.page .paper {margin:32px 0}
+img {max-width:100%; height:auto}
+pre {overflow:auto}
+footer {margin-top:50px; border-top:1px solid var(--line); padding-top:16px}
+@media(max-width:800px){.mark span {display:none}}
+@media(max-width:670px){
+  body {font-size:16px}
+  header {padding:14px 0; gap:14px}
+  .mark svg {width:40px}
+  .mark {min-height:36px}
+  nav {width:100%; justify-content:space-between; gap:5px; font-size:clamp(12px,3.55vw,15px); flex-wrap:wrap}
+  .intro {margin:32px 0; column-gap:10px}
+  .contact {display:contents}
+  .email {grid-row:2; grid-column:1/-1; margin-top:12px; font-size:13px; text-align:left}
+  .portrait {grid-area:1/2; width:clamp(76px,22vw,115px)}
+  .bio {grid-column:1/-1}
+  h1,.page h1 {font-size:clamp(29px,7.8vw,38px)}
+  h2 {font-size:25px}
+  .links {gap:6px 14px; font-size:14px}
+  .heading a {font-size:14px}
+  .paper {gap:14px; align-items:flex-start; font-size:14px}
+  .paper-figure {flex-basis:24%; width:24%; margin-top:4px}
+  h3 {font-size:16px}
+  .note {display:block}
+  time {display:block}
+  .page {margin-top:30px}
+}
+
+@media(max-width:440px){
+  /* The waveform doubles as the Home link on narrow screens. */
+  nav a:first-child {display:none}
+}
+
+/* Extend the highlight into the margins without shifting the paper. */
+.paper {position:relative; isolation:isolate}
+.paper::before {
+  content:"";
+  position:absolute;
+  inset:-9px -12px;
+  z-index:-1;
+  background:var(--accent);
+  border-radius:9px;
+  opacity:0;
+  transition:opacity 160ms ease;
+}
+.paper:focus-within::before {opacity:0.08}
+@media (hover:hover) {
+  .paper:hover::before {opacity:0.08}
+}
+@media (prefers-reduced-motion:reduce) {
+  .paper::before {transition:none}
+}
+
+.heading a {transform-origin:right center}
+@media (prefers-reduced-motion:no-preference) {
+  .heading a {transition:transform 150ms ease-out}
+  .heading a:focus-visible {transform:scale(1.05)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .heading a:hover {transform:scale(1.05)}
+}
+
+.figure-preview {
+  position:fixed;
+  pointer-events:none;
+  z-index:10;
+  width:auto;
+  max-width:min(660px, calc(100vw - 36px));
+  max-height:72vh;
+  padding:10px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:8px;
+  box-shadow:0 6px 26px rgb(25 25 50 / 14%);
+  transform-origin:left center;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .figure-preview:not([hidden]) {animation:expand-figure 150ms ease-out}
+  @keyframes expand-figure {from {opacity:0; transform:scale(.88)}}
+}
+
+.citation, .citation summary {display:inline}
+.citation summary {color:var(--blue); cursor:pointer; list-style:none}
+.citation summary::-webkit-details-marker {display:none}
+.citation summary:focus-visible, .citation button:focus-visible {outline:3px solid var(--focus); outline-offset:3px}
+.citation-body {margin-top:12px; padding:14px; border:1px solid var(--line); border-radius:6px; background:white}
+.citation button {font:inherit; cursor:pointer; color:white; background:var(--accent); border:0; border-radius:4px; padding:5px 11px; margin-right:6px}
+.citation pre {white-space:pre-wrap; overflow-wrap:anywhere; margin:12px 0 0; font:13px/1.5 Menlo,monospace; color:var(--ink)}
+.paper:has(.citation[open]) {align-items:flex-start}

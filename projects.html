@@ -1,0 +1,9 @@
+---
+title: Projects
+permalink: /projects/
+---
+{% assign projects = site.projects | sort: 'title' %}
+{% for project in projects %}
+<h2><a href="{{ project.url | relative_url }}">{{ project.title | escape }} →</a></h2>
+<p>{{ project.summary | escape }}</p>
+{% endfor %}

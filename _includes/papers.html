@@ -1,0 +1,38 @@
+{% assign papers = site.publications | sort: 'year' | reverse %}
+{% assign count = include.count | default: papers.size %}
+{% for paper in papers limit:count %}
+<article class="paper" id="{{ paper.slug | escape }}">
+  {% if paper.image %}
+    {% if paper.pdf and paper.figure_page %}
+      <a class="paper-figure" href="{{ paper.pdf | relative_url | escape }}#page={{ paper.figure_page }}">
+        <img src="{{ paper.image | relative_url | escape }}" alt="{{ paper.image_alt | escape }} (PDF, page {{ paper.figure_page }})">
+      </a>
+    {% else %}
+      <img class="paper-figure" src="{{ paper.image | relative_url | escape }}" alt="{{ paper.image_alt | escape }}">
+    {% endif %}
+  {% endif %}
+  <div>
+    {% assign target = paper.entry | default: paper.doi | default: paper.pdf %}
+    <h3>{% if target %}<a href="{{ target | relative_url | escape }}">{{ paper.title | escape }}</a>{% elsif page.url == '/' %}<a href="{{ '/publications/' | relative_url }}#{{ paper.slug | escape }}">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
+    {% assign author = site.title | escape %}
+    {% capture highlighted %}<strong>{{ author }}</strong>{% endcapture %}
+    {{ paper.authors | escape | replace: author, highlighted }}<br>
+    <em>{{ paper.venue | escape }}</em>, {{ paper.year | escape }}
+    {% if paper.doi %} · <a href="{{ paper.doi | escape }}">DOI</a>{% endif %}
+    {% if paper.pdf %} · <a href="{{ paper.pdf | relative_url | escape }}">PDF</a>{% endif %}
+    {% if paper.preprint %} · <a href="{{ paper.preprint | escape }}">arXiv</a>{% endif %}
+    {% if paper.code %} · <a href="{{ paper.code | escape }}">{% if paper.code contains 'github.com/' %}GitHub{% else %}Code{% endif %}</a>{% endif %}
+    {% if paper.bibtex %}
+      · <details class="citation">
+        <summary>BibTeX</summary>
+        <div class="citation-body">
+          <button type="button" hidden>Copy BibTeX</button>
+          <span role="status"></span>
+          <pre><code>{{ paper.bibtex | escape }}</code></pre>
+        </div>
+      </details>
+    {% endif %}
+    {% unless page.url == '/' %}{{ paper.content | markdownify }}{% endunless %}
+  </div>
+</article>
+{% endfor %}
