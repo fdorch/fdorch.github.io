@@ -22,8 +22,16 @@ a:focus-visible {outline:3px solid var(--focus); outline-offset:3px}
 header,nav,.mark,.links,.heading,.paper,.note {display:flex; align-items:center}
 header,.heading {justify-content:space-between}
 header {padding:24px 0 20px; border-bottom:1px solid var(--line); gap:1rem}
-.mark {gap:10px; font:21px Georgia,serif; color:var(--ink)}
-.mark img {width:36px; display:block}
+.mark {--logo-size:36px; position:relative; gap:10px; font:21px Georgia,serif; color:var(--ink)}
+.mark img {width:var(--logo-size); display:block}
+.mark svg {
+  position:absolute; left:0; top:50%; transform:translateY(-50%);
+  width:var(--logo-size); height:var(--logo-size); pointer-events:none;
+  background:#f7f7ff; border-radius:19%;
+  fill:none; stroke:var(--accent); stroke-width:2.2;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+.mark:has(svg) img {visibility:hidden}
 nav {gap:clamp(16px,3vw,34px); font-size:15px}
 nav a {color:#404056; padding:4px 0}
 nav [aria-current],nav a:hover {color:var(--blue)}
@@ -69,8 +77,7 @@ footer {margin-top:50px; border-top:1px solid var(--line); padding-top:16px}
 @media(max-width:670px){
   body {font-size:16px}
   header {padding:14px 0; gap:14px}
-  .mark img {width:30px}
-  .mark {min-height:36px}
+  .mark {--logo-size:30px; min-height:36px}
   nav {width:100%; justify-content:space-between; gap:5px; font-size:clamp(12px,3.55vw,15px); flex-wrap:wrap}
   .intro {margin:32px 0; column-gap:10px}
   .contact {display:contents}
